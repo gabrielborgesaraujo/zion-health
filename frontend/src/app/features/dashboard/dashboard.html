@@ -1,0 +1,98 @@
+<section class="animate-fade-in space-y-6">
+  <header class="space-y-1">
+    <p
+      class="text-xs font-semibold uppercase tracking-wider text-content-tertiary dark:text-dark-content-tertiary"
+    >
+      Fase 0 · Fundação
+    </p>
+    <h1 class="text-3xl font-extrabold italic text-content-primary dark:text-dark-content-primary">
+      Bem-vindo à ZIon
+    </h1>
+    <p class="max-w-2xl text-sm text-content-secondary dark:text-dark-content-secondary">
+      Esqueleto da plataforma de telemedicina. A esteira técnica está de pé: os três módulos
+      conversam entre si e o design system já responde com Nunito, tokens e dark mode.
+    </p>
+  </header>
+
+  <!-- Widget de conectividade: prova front → gateway → backend -->
+  <div
+    class="max-w-xl rounded-3xl border border-surface-border bg-surface-card p-6 shadow-card transition-colors duration-200 dark:border-dark-surface-border dark:bg-dark-surface-card"
+  >
+    <div class="mb-4 flex items-center gap-3">
+      <span class="material-symbols-rounded ms-lg text-brand" aria-hidden="true">cardiology</span>
+      <h2 class="text-xl font-bold text-content-primary dark:text-dark-content-primary">
+        Conectividade do backend
+      </h2>
+    </div>
+
+    <div aria-live="polite" class="min-h-16">
+      @switch (state()) {
+        @case ('loading') {
+          <p
+            class="flex items-center gap-2 text-sm text-content-secondary dark:text-dark-content-secondary"
+          >
+            <span class="material-symbols-rounded ms-md animate-spin" aria-hidden="true"
+              >progress_activity</span
+            >
+            Sondando <code class="font-semibold">/api/v1/ping</code>…
+          </p>
+        }
+        @case ('ok') {
+          <div class="space-y-3">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-success-muted bg-success-light px-3 py-0.5 text-xs font-semibold text-success-dark"
+            >
+              <span class="material-symbols-rounded ms-sm" aria-hidden="true">check_circle</span>
+              Conectado
+            </span>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+              <dt class="font-semibold text-content-tertiary dark:text-dark-content-tertiary">
+                Serviço
+              </dt>
+              <dd class="text-content-primary dark:text-dark-content-primary">
+                {{ result()?.service }}
+              </dd>
+              <dt class="font-semibold text-content-tertiary dark:text-dark-content-tertiary">
+                Status
+              </dt>
+              <dd class="text-content-primary dark:text-dark-content-primary">
+                {{ result()?.status }}
+              </dd>
+              <dt class="font-semibold text-content-tertiary dark:text-dark-content-tertiary">
+                Horário
+              </dt>
+              <dd class="text-content-primary dark:text-dark-content-primary">
+                {{ result()?.timestamp }}
+              </dd>
+            </dl>
+          </div>
+        }
+        @case ('error') {
+          <div
+            role="alert"
+            class="flex items-start gap-3 rounded-xl border border-danger-muted bg-danger-light p-4 dark:border-rose-900 dark:bg-rose-950/20"
+          >
+            <span class="material-symbols-rounded ms-lg text-danger" aria-hidden="true">error</span>
+            <div class="space-y-0.5">
+              <p class="text-sm font-bold text-danger">Sem resposta do backend</p>
+              <p class="text-sm text-danger/80">
+                Confirme que a stack subiu (<code
+                  >docker compose -f docker-compose.dev.yml up -d</code
+                >) e que gateway e backend estão rodando.
+              </p>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <button
+      type="button"
+      (click)="probe()"
+      class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-content-inverse shadow-btn-primary transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:focus-visible:ring-offset-dark-surface-card"
+    >
+      <span class="material-symbols-rounded ms-sm" aria-hidden="true">refresh</span>
+      Testar novamente
+    </button>
+  </div>
+</section>

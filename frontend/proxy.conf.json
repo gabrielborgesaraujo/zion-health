@@ -1,0 +1,8 @@
+{
+  "comment": "Dev proxy: encaminha /api para o gateway (BFF). Mantém o front same-origin, espelhando produção (onde o front é servido atrás do gateway). Evita CORS e reforça o modelo de cookie de sessão.",
+  "/api": {
+    "target": "http://localhost:8080",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

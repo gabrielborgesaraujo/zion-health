@@ -1,2 +1,47 @@
+# ───────────────────────────── Segredos / ambiente ─────────────────────────────
+# Nunca versionar credenciais (SEC-DATA-02 / SEC-INFRA-01). Use *.example como template.
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# ───────────────────────────── Java / Kotlin / Maven ───────────────────────────
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/.gradle-enterprise/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# ───────────────────────────── Node / Angular ──────────────────────────────────
 node_modules/
+dist/
+.angular/
+.nx/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# ───────────────────────────── Docker / dados locais ───────────────────────────
+.data/
+volumes/
+
+# ───────────────────────────── IDE / SO ────────────────────────────────────────
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.DS_Store
+Thumbs.db
+
+# ───────────────────────────── Claude Code ─────────────────────────────────────
 .claude/settings.local.json

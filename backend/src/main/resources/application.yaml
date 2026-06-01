@@ -1,3 +1,62 @@
 spring:
   application:
     name: backend
+
+  datasource:
+    # A aplicação conecta com o role de RUNTIME (sem BYPASSRLS) — a RLS se aplica a ele.
+    url: jdbc:postgresql://localhost:5432/zion?currentSchema=app
+    username: ${POSTGRES_APP_USER:zion_app}
+    password: ${POSTGRES_APP_PASSWORD:change-me-app}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Nunca deixar o Hibernate alterar o schema; a fonte da verdade é o Flyway.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: app
+        format_sql: true
+
+  flyway:
+    enabled: true
+    schemas: app
+    default-schema: app
+    # As migrations rodam com o role PRIVILEGIADO (migrator), separado do runtime.
+    user: ${POSTGRES_MIGRATOR_USER:zion_migrator}
+    password: ${POSTGRES_MIGRATOR_PASSWORD:change-me-migrator}
+    placeholders:
+      # Nome do role de runtime, injetado nas migrations que concedem privilégios.
+      app_role: ${POSTGRES_APP_USER:zion_app}
+
+server:
+  port: 8090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  info:
+    env:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+# Perfil de produção: logs estruturados (ECS JSON nativo do Spring Boot) para ingestão.
+spring:
+  config:
+    activate:
+      on-profile: prod
+logging:
+  structured:
+    format:
+      console: ecs

@@ -1,0 +1,18 @@
+# Gitleaks — secret scanning (SEC-INFRA-01/05).
+# Estende a config padrão do gitleaks e adiciona allowlist para arquivos de exemplo/teste.
+title = "ZIon gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Caminhos e valores de exemplo que não são segredos reais"
+paths = [
+  '''\.env\.example$''',
+  '''(^|/)README\.md$''',
+  '''docker-compose\.dev\.ya?ml$''',
+]
+regexes = [
+  # Senhas/valores claramente de desenvolvimento usados no compose local.
+  '''(?i)(change-me|dev-secret|example|placeholder|localdev)''',
+]
