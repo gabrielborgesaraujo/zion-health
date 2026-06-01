@@ -1,0 +1,3 @@
+# Diretório de import de realm do Keycloak.
+# O realm do ZIon (clients confidential do BFF + PKCE, roles PACIENTE/MEDICO/ADMIN)
+# será adicionado aqui na Fase 1 — Núcleo de Segurança.
